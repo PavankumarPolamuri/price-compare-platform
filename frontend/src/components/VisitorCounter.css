@@ -1,0 +1,50 @@
+.visitor-counter {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  z-index: 9999;
+  padding: 12px 16px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.visitor-counter-text {
+  color: #000000;
+  font-size: 16px;
+  font-weight: 400;
+  font-family: sans-serif;
+  line-height: 1.2;
+  margin: 0;
+  padding: 0;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .visitor-counter {
+    top: 70px;
+    right: 15px;
+    padding: 10px 14px;
+  }
+
+  .visitor-counter-text {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .visitor-counter {
+    top: 65px;
+    right: 10px;
+    padding: 8px 12px;
+  }
+
+  .visitor-counter-text {
+    font-size: 12px;
+  }
+}
+

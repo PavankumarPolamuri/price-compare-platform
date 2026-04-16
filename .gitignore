@@ -1,0 +1,35 @@
+# --- General ---
+# Ignore OS-specific files
+.DS_Store
+*.swo
+*.swp
+
+# --- Backend (Python) ---
+# Ignore the virtual environment folder
+/backend/venv/
+
+# Ignore Python bytecode and cache
+/backend/__pycache__/
+*.pyc
+
+# Ignore environment variables file (contains secrets!)
+/backend/.env
+
+# Ignore user-uploaded files (optional, but good practice)
+/backend/uploads/
+
+
+# --- Frontend (React + Vite) ---
+# Ignore node modules folder
+/frontend/node_modules/
+
+# Ignore build output directory
+/frontend/dist/
+
+# Ignore environment variables files (contains secrets!)
+/frontend/.env*
+
+# Ignore log files
+/frontend/npm-debug.log*
+/frontend/yarn-debug.log*
+/frontend/yarn-error.log*

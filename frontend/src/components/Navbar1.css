@@ -1,0 +1,400 @@
+/* ==================== MODERN NAVBAR ==================== */
+nav {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: var(--font-heading);
+}
+
+nav:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* ==================== LOGO ==================== */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.navbar-logo:hover {
+  transform: scale(1.05);
+}
+
+.navbar-logo img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+}
+
+.navbar-logo-text {
+  display: flex;
+  font-weight: 800;
+  font-size: 1.75rem;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.navbar-logo-text span:nth-child(1) {
+  color: #667eea;
+}
+
+.navbar-logo-text span:nth-child(2) {
+  color: #764ba2;
+}
+
+/* ==================== DESKTOP MENU ==================== */
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu li {
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  position: relative;
+  padding: 0.5rem 0;
+  transition: all 0.3s ease;
+}
+
+.nav-menu li::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transition: width 0.3s ease;
+}
+
+.nav-menu li:hover {
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.nav-menu li:hover::after {
+  width: 100%;
+}
+
+/* ==================== PROFILE TOGGLE ==================== */
+.profile-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: var(--radius-full);
+  transition: all 0.3s ease;
+}
+
+.profile-toggle:hover {
+  background: var(--bg-tertiary);
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  object-fit: cover;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.avatar:hover {
+  border-color: var(--primary-light);
+  transform: scale(1.1);
+}
+
+/* ==================== PROFILE CARD ==================== */
+.card-profile {
+  position: absolute;
+  top: calc(100% + 1rem);
+  right: 0;
+  width: 380px;
+  min-height: 300px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-2xl);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  z-index: 200;
+  color: var(--text-primary);
+  font-family: var(--font-primary);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-profile::before {
+  display: none;
+}
+
+/* ==================== PROFILE HEADER ==================== */
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.profile-pic-lg {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--primary);
+  object-fit: cover;
+  box-shadow: var(--shadow-md);
+}
+
+.profile-info-lg strong {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.profile-email-lg {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* ==================== PROFILE DETAILS ==================== */
+.profile-details-lg {
+  font-size: 0.9rem;
+  line-height: 1.75;
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+}
+
+.profile-details-lg div {
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.profile-details-lg div strong {
+  color: var(--primary);
+  min-width: 80px;
+}
+
+.profile-details-lg div span {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ==================== PROFILE ACTION BUTTONS ==================== */
+.card-profile hr {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 1rem 0;
+}
+
+.profile-action {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  margin-bottom: 0.5rem;
+}
+
+.profile-action:hover {
+  background: var(--bg-tertiary);
+  transform: translateX(4px);
+}
+
+.profile-action.danger {
+  color: var(--error);
+}
+
+.profile-action.danger:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* ==================== CHANGE PASSWORD ==================== */
+.change-password-container {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+}
+
+.change-password-container > div {
+  position: relative;
+  margin-bottom: 0.75rem;
+}
+
+.change-password-container input {
+  width: 100%;
+  padding: 0.75rem 2.5rem 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  font-size: 0.9rem;
+  outline: none;
+  transition: all 0.3s ease;
+  background: var(--bg-primary);
+  font-family: var(--font-primary);
+}
+
+.change-password-container input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.eye-icon {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: color 0.3s ease;
+}
+
+.eye-icon:hover {
+  color: var(--primary);
+}
+
+.update-password-btn {
+  width: 100%;
+  padding: 0.75rem;
+  margin-top: 0.5rem;
+  border-radius: var(--radius-md);
+  border: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  background: var(--primary-gradient);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-heading);
+}
+
+.update-password-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.password-strength {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-top: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.password-strength.weak {
+  color: var(--error);
+}
+
+.password-strength.medium {
+  color: var(--warning);
+}
+
+.password-strength.strong {
+  color: var(--success);
+}
+
+/* ==================== MOBILE MENU ==================== */
+.mobile-toggle {
+  cursor: pointer;
+  font-size: 1.5rem;
+  color: var(--primary);
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+  transition: all 0.3s ease;
+}
+
+.mobile-toggle:hover {
+  background: var(--bg-tertiary);
+}
+
+.mobile-menu {
+  position: absolute;
+  top: calc(100% + 1rem);
+  left: 1rem;
+  right: 1rem;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: var(--shadow-2xl);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-radius: var(--radius-xl);
+  z-index: 100;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.mobile-menu div {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-primary);
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  transition: all 0.3s ease;
+}
+
+.mobile-menu div:hover {
+  background: var(--bg-tertiary);
+  color: var(--primary);
+  transform: translateX(8px);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 960px) {
+  nav {
+    padding: 1rem;
+  }
+  
+  .navbar-logo-text {
+    font-size: 1.5rem;
+  }
+  
+  .card-profile {
+    width: calc(100vw - 2rem);
+    right: 1rem;
+  }
+}

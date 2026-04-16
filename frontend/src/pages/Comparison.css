@@ -1,0 +1,357 @@
+/* ==================== MODERN COMPARISON PAGE (HOME-THEMED) ==================== */
+.comparison-page {
+  font-family: var(--font-primary);
+  min-height: 100vh;
+  width: 100%;
+  /* warm, soft background to match homepage */
+  background: radial-gradient(
+      1200px 600px at 15% 10%,
+      #fff7ed 0%,
+      transparent 60%
+    ),
+    radial-gradient(1200px 600px at 85% 20%, #eff6ff 0%, transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+  color: var(--text-primary);
+}
+
+/* ==================== HEADER ==================== */
+.comparison-header {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3rem;
+  padding: 1.5rem;
+  background: var(--bg-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.comparison-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+  /* homepage orange gradient */
+  background: linear-gradient(135deg, #f97316 0%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+}
+
+/* ==================== CLEAR ALL BUTTON ==================== */
+.clear-all-btn {
+  background: linear-gradient(135deg, #f97316 0%, #f59e0b 100%);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-lg);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-md);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-family: var(--font-heading);
+}
+
+.clear-all-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ==================== NO HISTORY TEXT ==================== */
+.no-history-text {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  margin-top: 4rem;
+  text-align: center;
+  padding: 3rem;
+  background: var(--bg-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  max-width: 600px;
+}
+
+/* ==================== GRID LAYOUT ==================== */
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  max-width: 1200px;
+  justify-items: stretch;
+}
+
+/* ==================== COMPARISON CARD ==================== */
+.comparison-card {
+  background: var(--bg-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: 2rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.comparison-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #f97316 0%, #f59e0b 100%);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.comparison-card:hover::before {
+  transform: scaleX(1);
+}
+
+.comparison-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-2xl);
+  border-color: #f97316; /* homepage accent */
+}
+
+.comparison-card.expanded {
+  box-shadow: var(--shadow-2xl);
+}
+
+/* ==================== UPLOADED PRODUCT ==================== */
+.uploaded-product {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+
+.uploaded-product img.uploaded-image {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  border-radius: var(--radius-lg);
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-md);
+  background: var(--bg-secondary);
+  padding: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.comparison-card:hover .uploaded-product img.uploaded-image {
+  transform: scale(1.05);
+}
+
+.uploaded-product h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ==================== VIEW DETAILS BUTTON ==================== */
+.view-details-btn {
+  background: linear-gradient(135deg, #f97316 0%, #f59e0b 100%);
+  color: white;
+  border: none;
+  padding: 0.875rem 1.75rem;
+  font-weight: 700;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-md);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.9rem;
+  font-family: var(--font-heading);
+}
+
+.view-details-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ==================== EXPANDED DETAILS ==================== */
+.expanded-details {
+  width: 100%;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease,
+    padding 0.6s ease;
+  opacity: 0;
+  padding: 0;
+}
+
+.expanded-details.show {
+  max-height: 2000px;
+  opacity: 1;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--border-color);
+}
+
+/* ==================== PRICE INFO ==================== */
+.price-info {
+  text-align: center;
+  font-size: 1rem;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+}
+
+.price-info p {
+  margin: 0.5rem 0;
+  font-weight: 600;
+}
+
+.price-info p:first-child {
+  font-size: 1.25rem;
+  color: #7c2d12; /* homepage heading brown */
+  font-weight: 800;
+  font-family: var(--font-heading);
+}
+
+.price-info ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0 0;
+  text-align: left;
+}
+
+.price-info li {
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  background: var(--bg-primary);
+  border-radius: var(--radius-md);
+  border-left: 3px solid #f97316;
+  transition: all 0.3s ease;
+}
+
+.price-info li:hover {
+  transform: translateX(4px);
+  box-shadow: var(--shadow-sm);
+}
+
+.price-info a {
+  color: #f97316;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+  display: block;
+}
+
+.price-info a:hover {
+  color: #b45309;
+  text-decoration: underline;
+}
+
+/* ==================== COMPARISON TABLE ==================== */
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  color: var(--text-primary);
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-primary);
+}
+
+.comparison-table th {
+  font-weight: 700;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.85rem;
+}
+
+.comparison-table td {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.comparison-table tr:last-child td,
+.comparison-table tr:last-child th {
+  border-bottom: none;
+}
+
+.comparison-table tr:hover td {
+  background: var(--bg-secondary);
+}
+
+/* ==================== REMOVE BUTTON ==================== */
+.remove-btn {
+  margin-top: 1.5rem;
+  background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+  color: white;
+  border: none;
+  padding: 0.875rem 1.75rem;
+  font-weight: 700;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-md);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.9rem;
+  font-family: var(--font-heading);
+  width: 100%;
+}
+
+.remove-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  .comparison-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .comparison-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .comparison-card {
+    padding: 1.5rem;
+  }
+
+  .uploaded-product img.uploaded-image {
+    width: 150px;
+    height: 150px;
+  }
+}

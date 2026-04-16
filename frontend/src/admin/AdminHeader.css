@@ -1,0 +1,284 @@
+/* Variables for easy theme adjustments */
+:root {
+  --primary-color: #d6b474; /* A nice blue for primary actions */
+  --primary-hover: #c7a65b;
+  --header-bg: rgb(208, 175, 126); /* Light background for the header */
+  --text-color: #333333;
+  --border-color: #e0e0e0;
+  --shadow-light: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --danger-color: #dc3545;
+  --light-bg: #f8f9fa;
+}
+
+/* -------------------- 1. Header Layout -------------------- */
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: var(--header-bg);
+  box-shadow: var(--shadow-light);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 1000; /* Ensure header stays on top */
+}
+
+.header-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin: 0;
+}
+
+.admin-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* -------------------- 2. Home Button -------------------- */
+.home-nav-button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--light-bg);
+  color: var(--text-color);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.home-nav-button:hover {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  border-color: var(--primary-color);
+  box-shadow: 0 2px 5px rgba(0, 123, 255, 0.3);
+}
+
+/* Hide text on small screens */
+@media (max-width: 600px) {
+  .home-nav-button span {
+    display: none;
+  }
+}
+
+/* -------------------- 3. User Toggle & Dropdown -------------------- */
+.user-wrapper {
+  position: relative;
+}
+
+.user-toggle {
+  display: flex;
+  align-items: center;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.user-toggle:hover {
+  background-color: var(--light-bg);
+}
+
+.admin-profile-image {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 10px;
+  border: 2px solid var(--primary-color);
+  display: block;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+.user-name {
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+/* Dropdown Menu Styles */
+.dropdown-menu {
+  position: absolute;
+  top: 100%; /* Position below the user-toggle */
+  right: 0;
+  width: 350px; /* Wider for better content display */
+  background: var(--header-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  padding: 10px;
+  margin-top: 10px;
+  overflow: hidden; /* Contains child sections */
+}
+
+.dropdown-header {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+  gap: 12px;
+}
+
+.admin-profile-image-small {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary-color);
+  display: block;
+  flex-shrink: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+.admin-name {
+  font-weight: 600;
+  color: var(--primary-color);
+  font-size: 1.1rem;
+}
+
+.admin-email {
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+
+.dropdown-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dropdown-menu li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.15s, color 0.15s;
+  font-weight: 500;
+}
+
+.dropdown-menu li:hover {
+  background-color: var(--light-bg);
+  color: var(--primary-color);
+}
+
+.dropdown-menu li.red {
+  color: var(--danger-color);
+}
+
+.dropdown-menu li.red:hover {
+  background-color: rgba(220, 53, 69, 0.1);
+  color: var(--danger-color);
+}
+
+.dropdown-menu .border-top {
+  margin-top: 5px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+}
+
+/* -------------------- 4. Inline Sections (Profile/Settings) -------------------- */
+.profile-section, .settings-section {
+  padding: 15px;
+  margin-top: 10px;
+  background-color: var(--light-bg);
+  border-radius: 6px;
+  text-align: center;
+  border: 1px solid var(--border-color);
+}
+
+.profile-img-lg {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+  border: 3px solid var(--primary-color);
+}
+
+.profile-section h4 {
+  margin: 5px 0;
+  color: var(--primary-color);
+}
+
+.profile-section p {
+  margin: 3px 0;
+  font-size: 0.95rem;
+  color: #6c757d;
+}
+
+/* Settings Form Styles */
+.settings-section h4 {
+  color: var(--text-color);
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.settings-section input[type="text"],
+.settings-section input[type="email"],
+.settings-section input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 1rem;
+}
+
+.settings-section input[type="file"] {
+  padding: 5px;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+.settings-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.settings-buttons button {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.settings-buttons button:first-child { /* Save button */
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.settings-buttons button:first-child:hover {
+  background-color: var(--primary-hover);
+}
+
+.settings-buttons .cancel-btn {
+  background-color: #6c757d;
+  color: white;
+}
+
+.settings-buttons .cancel-btn:hover {
+  background-color: #5a6268;
+}
